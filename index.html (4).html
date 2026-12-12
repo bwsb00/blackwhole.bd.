@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Ekta button</title>
+<meta name="claude:search" content="A one-button prank page. The page shows a single large button labelled Open. Pressing it reveals a huge rude message in bold type on a bright red screen. Looks like a minimal joke page or surprise button.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root {
+    --bg: #f4f4f0;
+    --ink: #151515;
+    --btn: #151515;
+    --btn-ink: #f4f4f0;
+    --boom-bg: #e11d2e;
+    --boom-ink: #ffffff;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121212; --ink: #f2f2ee; --btn: #f2f2ee; --btn-ink: #121212;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121212; --ink: #f2f2ee; --btn: #f2f2ee; --btn-ink: #121212;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    transition: background .15s;
+  }
+  body.boom { background: var(--boom-bg); }
+
+  #start { display: grid; place-items: center; gap: 1.25rem; padding: 1rem; text-align: center; }
+  #start p { margin: 0; font-size: 1rem; opacity: .65; }
+  #open {
+    font-family: inherit;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 7vw, 2.6rem);
+    line-height: 1;
+    background: var(--btn);
+    color: var(--btn-ink);
+    border: 0;
+    border-radius: 999px;
+    padding: 1.1rem 3rem;
+    cursor: pointer;
+    transition: transform .12s;
+  }
+  #open:hover { transform: scale(1.04); }
+  #open:active { transform: scale(.96); }
+  #open:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+
+  #msg {
+    display: none;
+    color: var(--boom-ink);
+    text-align: center;
+    padding: 1rem;
+    line-height: .9;
+    font-weight: 900;
+    font-size: clamp(3.5rem, 21vw, 14rem);
+    letter-spacing: -.03em;
+    text-transform: uppercase;
+    animation: pop .35s cubic-bezier(.2, 1.6, .4, 1) both;
+  }
+  body.boom #msg { display: block; }
+  body.boom #start { display: none; }
+  #again {
+    display: none;
+    position: fixed;
+    left: 50%;
+    bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    background: var(--boom-ink);
+    color: var(--boom-bg);
+    border: 0;
+    border-radius: 999px;
+    padding: .8rem 1.6rem;
+    cursor: pointer;
+  }
+  #again:focus-visible { outline: 3px solid var(--boom-ink); outline-offset: 3px; }
+  body.boom #again { display: block; }
+
+  @keyframes pop { from { transform: scale(.3) rotate(-6deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    #msg { animation: none; }
+    #open { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <main id="start">
+    <p>Ekta button ache. Chap dao.</p>
+    <button id="open" type="button">Open</button>
+  </main>
+  <h1 id="msg" aria-live="polite">Fuck you</h1>
+  <button id="again" type="button">Abar</button>
+
+  <script>
+    var body = document.body;
+    document.getElementById('open').addEventListener('click', function () {
+      body.classList.add('boom');
+      document.getElementById('again').focus();
+    });
+    document.getElementById('again').addEventListener('click', function () {
+      body.classList.remove('boom');
+      document.getElementById('open').focus();
+    });
+  </script>
+</body>
+</html>
